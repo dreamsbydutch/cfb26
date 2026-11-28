@@ -42,7 +42,7 @@ function goalieWin(value: unknown): number {
 // Decode only the source subtree requested by the caller, never global widgets.
 export function officialState(
   html: string,
-  domain: 'schedule' | 'boxscore',
+  domain: 'schedule' | 'boxscore' | 'statsSeason',
 ): ObjectValue {
   const match = html.match(
     /<script[^>]*id="__NUXT_DATA__"[^>]*>([\s\S]*?)<\/script>/,
@@ -128,20 +128,47 @@ export function parseHockeySchedule(
   id: string,
   sport: TeamSport = 'hockey',
 ): Infer<typeof hockeyGame> {
+  const matches = officialGames(html, sport, season).filter(
+    (g) => String(g.id) === id,
+  )
+  if (matches.length !== 1)
+    throw new Error('Official game identity is missing or duplicated.')
+  const game = scheduleGame(matches[0], sport)
+  validateTeamScheduleGames(sport, season, [game])
+  return game
+}
+
+function officialGames(html: string, sport: TeamSport, season: number) {
+  const slug = sport === 'hockey' ? 'mens-ice-hockey' : 'mens-basketball'
   const schedules = object(
     object(officialState(html, 'schedule').schedule).schedules,
   )
   const schedule = object(
-    schedules[
-      `schedules-${sport === 'hockey' ? 'mens-ice-hockey' : 'mens-basketball'},${season}-${String(season + 1).slice(-2)}`
-    ],
+    schedules[`schedules-${slug},${season}-${String(season + 1).slice(-2)}`],
   )
-  const matches = array(schedule.games)
-    .map(object)
-    .filter((g) => String(g.id) === id)
-  if (matches.length !== 1)
-    throw new Error('Official game identity is missing or duplicated.')
-  const raw = matches[0]
+  return array(schedule.games).map(object)
+}
+
+export function parseOfficialSchedule(
+  html: string,
+  sport: TeamSport,
+  season: number,
+) {
+  const games = officialGames(html, sport, season).map((raw) =>
+    scheduleGame(raw, sport),
+  )
+  validateTeamScheduleGames(sport, season, games)
+  return games.sort(
+    (a, b) =>
+      a.date.localeCompare(b.date) ||
+      Number(a.sourceGameId) - Number(b.sourceGameId),
+  )
+}
+
+function scheduleGame(
+  raw: ObjectValue,
+  sport: TeamSport = 'hockey',
+): Infer<typeof hockeyGame> {
   const result = raw.result ? object(raw.result) : {}
   const opponent = object(raw.opponent)
   const note = [raw.noplay_text, result.prescore_info, result.postscore_info]
@@ -162,7 +189,7 @@ export function parseHockeySchedule(
   const link = (value: unknown) =>
     value ? officialUrl(text(object(value).url)) : null
   const game: Infer<typeof hockeyGame> = {
-    sourceGameId: id,
+    sourceGameId: text(raw.id),
     date: text(raw.date).slice(0, 10),
     endDate: raw.enddate ? text(raw.enddate).slice(0, 10) : null,
     time: text(raw.time ?? ''),
@@ -180,7 +207,10 @@ export function parseHockeySchedule(
             : 'unknown',
     exhibition:
       raw.type === 'E' ||
-      (sport === 'basketball' && /\(ex\)/i.test(text(opponent.title))),
+      raw.type === 'S' ||
+      /\(ex\.?\)|\b(?:exhibition|preseason|pre-season|scrimmage)\b/i.test(
+        [opponent.title, raw.event_name, note].filter(Boolean).join(' '),
+      ),
     conference: raw.conference === true,
     status,
     result: status === 'final' ? (resultCode as 'W' | 'L' | 'T') : null,
@@ -191,7 +221,6 @@ export function parseHockeySchedule(
     recapUrl: link(result.recap),
     boxScoreUrl: link(result.boxscore),
   }
-  validateTeamScheduleGames(sport, season, [game])
   return sport === 'hockey' ? normalizeHockeyGame(game) : game
 }
 

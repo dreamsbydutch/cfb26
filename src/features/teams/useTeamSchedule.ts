@@ -16,7 +16,7 @@ export function useTeamSchedule(
   )
   const basketball = useQuery(
     convexQuery(
-      api.basketballSchedules.list,
+      api.basketballSchedules.publicSchedule,
       sport === 'basketball' ? { season } : 'skip',
     ),
   )

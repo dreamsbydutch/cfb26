@@ -30,7 +30,10 @@ type ScheduledGame = {
   michiganRating: number
 }
 
-export function gameStatus(game: ScheduledGame, now: number) {
+export function gameStatus(
+  game: Omit<ScheduledGame, 'landscapeRating' | 'michiganRating'>,
+  now: number,
+) {
   if (game.canceled) return 'Canceled'
   if (game.completed) {
     return Number.isFinite(game.homePoints) && Number.isFinite(game.awayPoints)

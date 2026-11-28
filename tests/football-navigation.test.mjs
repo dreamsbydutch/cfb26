@@ -20,3 +20,11 @@ test('football URLs without retired controls do not redirect again', () => {
   assert.equal(hasRetiredFootballControls('?variant='), true)
   assert.equal(footballUrl('?variant='), '/')
 })
+
+test('football stats and schedule bookmarks preserve the season and clear retired controls', () => {
+  for (const view of ['stats', 'schedule']) {
+    const search = '?season=2025&view=' + view
+    assert.equal(hasRetiredFootballControls(search), false)
+    assert.equal(footballUrl(search + '&preset=old'), '/' + search)
+  }
+})

@@ -7,6 +7,7 @@ export async function hockeySeasonStats(
   ctx: QueryCtx,
   season: number,
   entries: Array<Doc<'teamRosterEntries'>>,
+  officialGames = 0,
 ): Promise<Array<Doc<'teamRosterEntries'>>> {
   const schedule = await ctx.db
     .query('hockeyScheduleGames')
@@ -20,7 +21,7 @@ export async function hockeySeasonStats(
         a.date.localeCompare(b.date) ||
         a.sourceGameId.localeCompare(b.sourceGameId),
     )
-  if (!finals.length) return entries
+  if (finals.length <= officialGames) return entries
   const games = await Promise.all(
     finals.map(async (game) => ({
       game,
@@ -41,7 +42,7 @@ export async function hockeySeasonStats(
   // A delayed latest box must not roll a seven-game display back to a saved
   // six-game annual snapshot. Keep the complete chronological prefix.
   const covered = missing < 0 ? games : games.slice(0, missing)
-  if (!covered.length) return entries
+  if (covered.length <= officialGames) return entries
   const baselineGames = Math.max(
     0,
     ...entries.map((entry) => Number(entry.values.games) || 0),

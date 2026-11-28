@@ -6,6 +6,7 @@ import { gameEvidenceValidator } from './evidenceFields'
 import { liveScoreValidator } from './scoreboardFields'
 import { participationSnapshot } from './participationFields'
 import { teamSport, teamValues } from './teamRosterFields'
+import { teamGame } from './teamScheduleFields'
 import { hockeyGame } from './hockeyScheduleFields'
 import { basketballGame } from './basketballScheduleFields'
 import { npiTeam } from './hockeyNpiFields'
@@ -161,6 +162,14 @@ const perGameUnit = v.object({
 })
 
 export default defineSchema({
+  teamSeasonStatSnapshots: defineTable({
+    schedule: v.optional(v.array(teamGame)),
+    sport: teamSport,
+    season: v.number(),
+    games: v.number(),
+    fetchedAt: v.number(),
+    players: v.array(v.object({ key: v.string(), values: teamValues })),
+  }).index('by_sport_and_season', ['sport', 'season']),
   teamRosterEntries: defineTable({
     sport: teamSport,
     season: v.number(),
