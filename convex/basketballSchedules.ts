@@ -1,6 +1,5 @@
 import { v } from 'convex/values'
-import { teamGame } from './teamScheduleFields'
-import { api, internal } from './_generated/api'
+import { internal } from './_generated/api'
 import { easternRunAt, parseHockeySchedule } from './hockeyResultModel'
 import { fetchOfficial } from './hockeyResults'
 import {
@@ -272,47 +271,5 @@ export const applyResults = internalMutation({
         automated: true,
       })
     return changed
-  },
-})
-
-export const publicSchedule = query({
-  args: { season: v.number() },
-  returns: v.object({
-    games: v.array(teamGame),
-    importedAt: v.union(v.number(), v.null()),
-    sourceUrl: v.union(v.string(), v.null()),
-  }),
-  handler: async (ctx, { season }) => {
-    validateBasketballSeason(season)
-    const snapshot = await ctx.db
-      .query('teamSeasonStatSnapshots')
-      .withIndex('by_sport_and_season', (q) =>
-        q.eq('sport', 'basketball').eq('season', season),
-      )
-      .unique()
-    if (snapshot?.schedule)
-      return {
-        games: snapshot.schedule,
-        importedAt: snapshot.fetchedAt,
-        sourceUrl: basketballScheduleUrl(season),
-      }
-    const archive: {
-      games: Array<
-        Infer<typeof basketballGame> & {
-          _id: string
-          _creationTime: number
-          season: number
-        }
-      >
-      importedAt: number | null
-      sourceUrl: string | null
-    } = await ctx.runQuery(api.basketballSchedules.list, { season })
-    return {
-      games: archive.games.map(
-        ({ _id, _creationTime, season: _season, ...game }) => game,
-      ),
-      importedAt: archive.importedAt,
-      sourceUrl: archive.sourceUrl,
-    }
   },
 })

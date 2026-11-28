@@ -1,5 +1,5 @@
 import { v } from 'convex/values'
-import { internal } from './_generated/api'
+import { api, internal } from './_generated/api'
 import { teamGame, teamScheduleUrl } from './teamScheduleFields'
 import { easternRunAt, parseOfficialSchedule } from './hockeyResultModel'
 import {
@@ -17,6 +17,7 @@ import schema from './schema'
 import { requireOwnerSession } from './rosterAdmin'
 import { teamSport, teamValues, validateTeamValues } from './teamRosterFields'
 import { hockeySeasonStats } from './hockeySeasonStats'
+import type { Doc } from './_generated/dataModel'
 
 function validateSeason(season: number) {
   if (!Number.isInteger(season) || season < 1900 || season > 2200)
@@ -237,5 +238,62 @@ export const storeSeasonStats = internalMutation({
           ))
     )
       await ctx.db.replace('teamSeasonStatSnapshots', current._id, snapshot)
+  },
+})
+
+export const publicSchedule = query({
+  args: { sport: teamSport, season: v.number() },
+  returns: v.object({
+    games: v.array(teamGame),
+    sourceUrl: v.union(v.string(), v.null()),
+    importedAt: v.union(v.number(), v.null()),
+    officialStatsGames: v.union(v.number(), v.null()),
+  }),
+  handler: async (ctx, { sport, season }) => {
+    const archive: {
+      games: Array<Doc<'hockeyScheduleGames'> | Doc<'basketballScheduleGames'>>
+      sourceUrl: string | null
+      importedAt: number | null
+    } = await ctx.runQuery(
+      sport === 'basketball'
+        ? api.basketballSchedules.list
+        : api.hockeySchedules.list,
+      { season },
+    )
+    const saved = archive.games.map(
+      ({ _id, _creationTime, season: _season, ...game }) => game,
+    )
+    const snapshot = await ctx.db
+      .query('teamSeasonStatSnapshots')
+      .withIndex('by_sport_and_season', (q) =>
+        q.eq('sport', sport).eq('season', season),
+      )
+      .unique()
+    if (!snapshot?.schedule)
+      return {
+        games: saved,
+        sourceUrl: archive.sourceUrl,
+        importedAt: archive.importedAt,
+        officialStatsGames: null,
+      }
+    const byId = new Map(
+      snapshot.schedule.map((game) => [game.sourceGameId, game]),
+    )
+    if ((archive.importedAt ?? 0) > snapshot.fetchedAt) {
+      for (const game of saved) {
+        if (game.status !== 'scheduled') byId.set(game.sourceGameId, game)
+      }
+    }
+    const games = [...byId.values()].sort(
+      (a, b) =>
+        a.date.localeCompare(b.date) ||
+        Number(a.sourceGameId) - Number(b.sourceGameId),
+    )
+    return {
+      games,
+      sourceUrl: teamScheduleUrl(sport, season),
+      importedAt: Math.max(snapshot.fetchedAt, archive.importedAt ?? 0),
+      officialStatsGames: snapshot.games,
+    }
   },
 })

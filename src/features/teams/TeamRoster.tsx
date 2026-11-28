@@ -140,6 +140,16 @@ export function TeamRoster({ sport }: { sport: TeamSport }) {
             ))}
           </div>
         }
+        {schedule.data?.officialStatsGames != null &&
+          schedule.data.officialStatsGames <
+            schedule.data.games.filter(
+              (g) => g.status === 'final' && !g.exhibition,
+            ).length && (
+            <p className="my-2 text-sm">
+              Michigan Athletics player totals cover{' '}
+              {schedule.data.officialStatsGames} games.
+            </p>
+          )}
         {view === 'season' ? (
           <SeasonHome
             key={`${sport}-${season}`}
