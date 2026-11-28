@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { CircleAlert } from 'lucide-react'
 import { derivePositionRoom } from '../../../convex/playerDomain'
+import { availabilityName } from './footballAvailabilityModel'
 import type { RosterEntry } from '~/features/roster/useMichiganRoster'
 import type {
   RosterEligibilityBand,
@@ -95,6 +96,7 @@ type SheetRow = {
   specialTeamsSnaps: number | null
   specialTeamsNote: string | null
   participationNote: string | null
+  gameFlag?: string
   status: string | null
   weight: number | null
   year: number | null
@@ -115,11 +117,13 @@ type Filters = {
 }
 
 export function RosterSheet({
+  gameFlags,
   entries,
   filters,
   rosterPlayerIds,
   season,
 }: {
+  gameFlags?: Record<string, string>
   entries: Array<RosterEntry & { player: NonNullable<RosterEntry['player']> }>
   filters: Filters
   rosterPlayerIds: Array<string>
@@ -134,6 +138,7 @@ export function RosterSheet({
         entry.season.role === 'rotation',
     )
     .map((entry) => {
+      const reported = gameFlags?.[availabilityName(entry.player.displayName)]
       const participation = rosterParticipation(entry.season)
       return {
         band: rosterEligibilityBand({
@@ -166,8 +171,10 @@ export function RosterSheet({
           ? `Special teams participation through ${entry.season.participationTotals.specialTeams.throughTeamGames} team games`
           : null,
         participationNote: participation.description,
+        gameFlag:
+          reported?.toLowerCase() === 'available' ? undefined : reported,
         status:
-          entry.season.depthStatus === 'available'
+          reported || entry.season.depthStatus === 'available'
             ? null
             : entry.season.depthStatus.replaceAll('_', ' '),
         weight: entry.season.weightPounds,
@@ -524,6 +531,11 @@ function SheetPlayer({
             · {band.label}
             {row.incomingSeason ? `, ${row.incomingSeason}` : ''}
           </span>
+          {row.gameFlag && (
+            <span className="ml-1 text-[10px] font-semibold text-red-800">
+              {row.gameFlag}
+            </span>
+          )}
           {row.status && (
             <CircleAlert
               aria-label={row.status}

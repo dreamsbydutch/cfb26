@@ -10,6 +10,8 @@ import {
 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { api } from '../../../convex/_generated/api'
+import { availabilityName } from './footballAvailabilityModel'
+import { getGameAvailability } from './getGameAvailability'
 import { FootballPlayerStats, FootballSchedule } from './FootballSeasonViews'
 import type { ReactNode } from 'react'
 import type { Id } from '../../../convex/_generated/dataModel'
@@ -47,6 +49,23 @@ const ROOM_ORDER = [
 
 type ActiveEntry = RosterEntry & { player: NonNullable<RosterEntry['player']> }
 
+function useGameAvailability(season: number, enabled = true) {
+  const availabilityReport = useQuery({
+    queryKey: ['football-game-availability', season],
+    queryFn: () => getGameAvailability(),
+    enabled: enabled && season === new Date().getFullYear(),
+    staleTime: 5 * 60_000,
+    refetchInterval: 5 * 60_000,
+  })
+  const latest = availabilityReport.data
+  return latest &&
+    latest.date.startsWith(String(season) + '-') &&
+    latest.date >=
+      new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' })
+    ? latest
+    : null
+}
+
 export function MichiganFootball() {
   const { season, setSeason } = useSeasonParam()
   const [view, setView] = useState(() => {
@@ -57,6 +76,7 @@ export function MichiganFootball() {
     return value === 'stats' || value === 'schedule' ? value : 'roster'
   })
   const dashboard = useMichiganRoster(season)
+  const report = useGameAvailability(season, view === 'roster')
   const [search, setSearch] = useState('')
   const [room, setRoom] = useState('all')
   const [role, setRole] = useState('all')
@@ -88,6 +108,11 @@ export function MichiganFootball() {
           entry.season.eligibilityEvidence.enrollmentSeason,
         season,
       )
+      const flagged =
+        (
+          report?.flags[availabilityName(entry.player.displayName)] ??
+          entry.season.depthStatus
+        ).toLowerCase() !== 'available'
       const entryQuality = entry.season.dataQuality
       return (
         (!contributorsOnly ||
@@ -109,9 +134,7 @@ export function MichiganFootball() {
             season,
           }) === role) &&
         (availability === 'all' ||
-          (availability === 'available'
-            ? entry.season.depthStatus === 'available'
-            : entry.season.depthStatus !== 'available')) &&
+          (availability === 'available' ? !flagged : flagged)) &&
         (experience === 'all' ||
           (experience === 'new'
             ? years === 1
@@ -131,6 +154,7 @@ export function MichiganFootball() {
     availability,
     contributorsOnly,
     dashboard.data?.entries,
+    report,
     eligibility,
     entryMethod,
     experience,
@@ -377,7 +401,19 @@ export function MichiganFootball() {
               Showing {entries.length} of{' '}
               {activeEntries(dashboard.data.entries).length} enrolled players
             </p>
+            {report && (
+              <p className="mb-2 text-xs text-white/75">
+                <a
+                  className="underline"
+                  href="https://bigten.org/fb/availability-reports/"
+                >
+                  Big Ten availability
+                </a>{' '}
+                vs. {report.opponent} ({report.date})
+              </p>
+            )}
             <RosterSheet
+              gameFlags={report?.flags}
               entries={entries}
               filters={{
                 availability,
@@ -405,6 +441,7 @@ export function MichiganFootball() {
 
 export function MichiganPlayer({ playerId }: { playerId: Id<'players'> }) {
   const { season } = useSeasonParam()
+  const report = useGameAvailability(season)
   const profile = useQuery(convexQuery(api.players.getProfile, { playerId }))
   if (profile.isLoading) {
     return (
@@ -428,6 +465,10 @@ export function MichiganPlayer({ playerId }: { playerId: Id<'players'> }) {
     (row) => row.season === season,
   ) ?? [...profile.data.seasons].sort((a, b) => b.season - a.season)[0]) as
     (typeof profile.data.seasons)[number] | undefined
+  const availability =
+    (selectedSeason?.season === season
+      ? report?.flags[availabilityName(profile.data.player.displayName)]
+      : undefined) ?? selectedSeason?.depthStatus
   const selectedGrade =
     profile.data.overallGrades.bySeason.find((row) => row.season === season) ??
     null
@@ -457,15 +498,15 @@ export function MichiganPlayer({ playerId }: { playerId: Id<'players'> }) {
                     : `${profile.data.player.entrySeason} entry`}
                 </p>
               </div>
-              {selectedSeason && (
+              {availability && (
                 <StatusPill
                   tone={
-                    selectedSeason.depthStatus === 'available'
+                    availability.toLowerCase() === 'available'
                       ? 'success'
                       : 'maize'
                   }
                 >
-                  {humanize(selectedSeason.depthStatus)}
+                  {humanize(availability)}
                 </StatusPill>
               )}
             </div>

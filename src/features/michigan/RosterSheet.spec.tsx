@@ -109,6 +109,22 @@ const filters = {
 }
 
 describe('canonical football position tables', () => {
+  test('a game report clears an older injury icon and flags a newly unavailable player', () => {
+    const cleared = entry('Mason Bonner', 'rotation', 2025, 69)
+    cleared.season.depthStatus = 'out'
+    const html = renderToStaticMarkup(
+      <RosterSheet
+        entries={[cleared, entry('JJ Buchanan', 'starter', 2025, 539)]}
+        filters={filters}
+        rosterPlayerIds={[]}
+        gameFlags={{ masonbonner: 'Available', jjbuchanan: 'Out' }}
+        season={2026}
+      />,
+    )
+    expect(html).not.toContain('aria-label="out"')
+    expect(html).toContain('>Out</span>')
+  })
+
   test('contributors toggle hides Bench, Prospects, and Recruits and restores them when disabled', () => {
     const render = (contributorsOnly: boolean) =>
       renderToStaticMarkup(
