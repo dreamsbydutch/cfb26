@@ -66,3 +66,15 @@ Defensive breakdowns must be nonnegative whole numbers summing to total snaps an
 **Hosted current:** imported 60 players' special-teams games played and total snaps (1,406 player snaps) into production `doting-chipmunk-7`, advancing Michigan revision 30 to 31. The input is `scripts/imports/michigan-2026-special-teams-through-5.json`. The five-game cutoff is inferred from the screenshots' maximum appearances. Offense remains through five games; defense remains through six. All 60 saved snapshots were read-back verified, and all 70 existing offense/defense snapshots were unchanged.
 
 The source SHA-256 covers the two original PNG byte sequences concatenated in top-table then continuation order. Cam Brown maps to Cameron Brown, #33 punter; previously reviewed nickname/jersey mappings are retained. Only games played and total snaps were imported; special-teams unit breakdowns and grades were not added. The deployed importer already supports this phase, so no code deployment was needed. The fresh pre-import backup is `michigan-doting-chipmunk-7.convex.cloud-1792279047305.json`, retained outside Git in `Documents/cfb26-backups`.
+
+## 2026 through eleven games
+
+Production Michigan revision 74 includes 37 offensive chart rows totaling 7,742 player snaps on 704 offensive plays. Revision 75 applies 17 owner-approved role changes. The role suggestion function ranks players within charted positions by snaps per team game, with capped adjustments for official production and sample-weighted chart grades. Five phase snaps per team game or eight special-teams snaps per team game qualify a player for rotation. Specialist usage is considered separately. Owner edits persist in the roster spreadsheet. Bench and prospect labels use the existing eligibility-year rule.
+
+The football matrix can display the Big Ten's game-specific availability status alongside the player's role. It reads the public conference report, identifies the Michigan game, and expires the flag after game day in Eastern time. Availability reports do not establish a medical diagnosis.
+
+To preview future role suggestions, run `node --experimental-strip-types scripts/preview-football-roles.mjs <deployment-url> <season> <team-games> [evidence.json]`. Optional private chart evidence is keyed by production player ID, then phase, with `name`, `position`, and `grade` overrides. Supply chart positions when roster labels differ (for example, a RHINO charted at tackle). The command prints recommendations for review and never writes roster data.
+
+Michigan revision 76 clears seven older out or limited flags confirmed available on the November 28 game-day report. The matrix and player profile prefer explicit game-day availability, including available, for the current game.
+
+The November role assignment considered the available five-game special-teams chart. Future previews count special-teams workload only when its cutoff matches the requested team games.

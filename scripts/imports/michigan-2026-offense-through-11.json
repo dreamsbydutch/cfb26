@@ -1,0 +1,456 @@
+{
+  "season": 2026,
+  "phase": "offense",
+  "throughTeamGames": 11,
+  "sourceLabel": "Owner-supplied Michigan offense chart through 11 team games",
+  "sourceImageSha256": "402a449dc6e189168e8a64c346a50c403a7d1ba62cc9f5af3bbeb25d375f55a8",
+  "rows": [
+    {
+      "name": "JJ Buchanan",
+      "jerseyNumber": 6,
+      "gamesPlayed": 10,
+      "snaps": 539,
+      "offenseBreakdown": {
+        "pass": 270,
+        "passBlock": 1,
+        "run": 0,
+        "runBlock": 268
+      }
+    },
+    {
+      "name": "Savion Hiter",
+      "jerseyNumber": 5,
+      "gamesPlayed": 11,
+      "snaps": 333,
+      "offenseBreakdown": {
+        "pass": 77,
+        "passBlock": 80,
+        "run": 135,
+        "runBlock": 41
+      }
+    },
+    {
+      "name": "Mason Bonner",
+      "jerseyNumber": 18,
+      "gamesPlayed": 7,
+      "snaps": 69,
+      "offenseBreakdown": {
+        "pass": 49,
+        "passBlock": 0,
+        "run": 0,
+        "runBlock": 20
+      }
+    },
+    {
+      "name": "Jordan Marshall",
+      "jerseyNumber": 23,
+      "gamesPlayed": 10,
+      "snaps": 262,
+      "offenseBreakdown": {
+        "pass": 71,
+        "passBlock": 57,
+        "run": 94,
+        "runBlock": 40
+      }
+    },
+    {
+      "name": "Manuel Beigel",
+      "jerseyNumber": 76,
+      "gamesPlayed": 9,
+      "snaps": 315,
+      "offenseBreakdown": {
+        "pass": 2,
+        "passBlock": 132,
+        "run": 0,
+        "runBlock": 181
+      },
+      "playerId": "jh7ar59qj5tw7zq8c6rq8jx8xs8bbxde"
+    },
+    {
+      "name": "Avery Gach",
+      "jerseyNumber": 74,
+      "gamesPlayed": 11,
+      "snaps": 204,
+      "offenseBreakdown": {
+        "pass": 1,
+        "passBlock": 79,
+        "run": 0,
+        "runBlock": 124
+      },
+      "playerId": "jh76gkbjm3xd8431de8xtetccx8bbd1g"
+    },
+    {
+      "name": "Bryson Kuzdzal",
+      "jerseyNumber": 24,
+      "gamesPlayed": 11,
+      "snaps": 108,
+      "offenseBreakdown": {
+        "pass": 36,
+        "passBlock": 13,
+        "run": 46,
+        "runBlock": 13
+      }
+    },
+    {
+      "name": "Andrew Marsh",
+      "jerseyNumber": 3,
+      "gamesPlayed": 10,
+      "snaps": 545,
+      "offenseBreakdown": {
+        "pass": 285,
+        "passBlock": 0,
+        "run": 2,
+        "runBlock": 258
+      }
+    },
+    {
+      "name": "Brady Norton",
+      "jerseyNumber": 70,
+      "gamesPlayed": 8,
+      "snaps": 446,
+      "offenseBreakdown": {
+        "pass": 0,
+        "passBlock": 216,
+        "run": 0,
+        "runBlock": 230
+      }
+    },
+    {
+      "name": "Tommy Carr",
+      "jerseyNumber": 14,
+      "gamesPlayed": 6,
+      "snaps": 289,
+      "offenseBreakdown": {
+        "pass": 144,
+        "passBlock": 0,
+        "run": 26,
+        "runBlock": 119
+      }
+    },
+    {
+      "name": "Blake Frazier",
+      "jerseyNumber": 77,
+      "gamesPlayed": 8,
+      "snaps": 459,
+      "offenseBreakdown": {
+        "pass": 0,
+        "passBlock": 211,
+        "run": 0,
+        "runBlock": 248
+      }
+    },
+    {
+      "name": "Evan Link",
+      "jerseyNumber": 71,
+      "gamesPlayed": 10,
+      "snaps": 627,
+      "offenseBreakdown": {
+        "pass": 0,
+        "passBlock": 311,
+        "run": 0,
+        "runBlock": 316
+      }
+    },
+    {
+      "name": "Dan Taraboi",
+      "jerseyNumber": 66,
+      "gamesPlayed": 1,
+      "snaps": 3,
+      "offenseBreakdown": {
+        "pass": 0,
+        "passBlock": 0,
+        "run": 0,
+        "runBlock": 3
+      }
+    },
+    {
+      "name": "Nathan Efobi",
+      "jerseyNumber": 55,
+      "gamesPlayed": 11,
+      "snaps": 668,
+      "offenseBreakdown": {
+        "pass": 0,
+        "passBlock": 320,
+        "run": 0,
+        "runBlock": 348
+      }
+    },
+    {
+      "name": "Jake Guarnera",
+      "jerseyNumber": 53,
+      "gamesPlayed": 11,
+      "snaps": 693,
+      "offenseBreakdown": {
+        "pass": 0,
+        "passBlock": 337,
+        "run": 0,
+        "runBlock": 356
+      }
+    },
+    {
+      "name": "Deakon Tonielli",
+      "jerseyNumber": 88,
+      "gamesPlayed": 2,
+      "snaps": 14,
+      "offenseBreakdown": {
+        "pass": 10,
+        "passBlock": 2,
+        "run": 0,
+        "runBlock": 2
+      }
+    },
+    {
+      "name": "Hogan Hansen",
+      "jerseyNumber": 80,
+      "gamesPlayed": 9,
+      "snaps": 197,
+      "offenseBreakdown": {
+        "pass": 96,
+        "passBlock": 6,
+        "run": 0,
+        "runBlock": 95
+      }
+    },
+    {
+      "name": "Crandall Quinn",
+      "jerseyNumber": 46,
+      "gamesPlayed": 1,
+      "snaps": 3,
+      "offenseBreakdown": {
+        "pass": 0,
+        "passBlock": 0,
+        "run": 0,
+        "runBlock": 3
+      }
+    },
+    {
+      "name": "Andrew Sprague",
+      "jerseyNumber": 54,
+      "gamesPlayed": 2,
+      "snaps": 115,
+      "offenseBreakdown": {
+        "pass": 1,
+        "passBlock": 48,
+        "run": 0,
+        "runBlock": 66
+      }
+    },
+    {
+      "name": "Houston Ka'aha'aina-Torres",
+      "jerseyNumber": 67,
+      "gamesPlayed": 3,
+      "snaps": 13,
+      "offenseBreakdown": {
+        "pass": 0,
+        "passBlock": 3,
+        "run": 0,
+        "runBlock": 10
+      }
+    },
+    {
+      "name": "Jimmy Pisani",
+      "jerseyNumber": 40,
+      "gamesPlayed": 1,
+      "snaps": 1,
+      "offenseBreakdown": {
+        "pass": 0,
+        "passBlock": 0,
+        "run": 0,
+        "runBlock": 1
+      }
+    },
+    {
+      "name": "Jaylen Pile",
+      "jerseyNumber": 20,
+      "gamesPlayed": 1,
+      "snaps": 1,
+      "offenseBreakdown": {
+        "pass": 0,
+        "passBlock": 0,
+        "run": 0,
+        "runBlock": 1
+      }
+    },
+    {
+      "name": "James Kavouklis",
+      "jerseyNumber": 64,
+      "gamesPlayed": 1,
+      "snaps": 2,
+      "offenseBreakdown": {
+        "pass": 0,
+        "passBlock": 0,
+        "run": 0,
+        "runBlock": 2
+      }
+    },
+    {
+      "name": "Peter Donini",
+      "jerseyNumber": 72,
+      "gamesPlayed": 1,
+      "snaps": 3,
+      "offenseBreakdown": {
+        "pass": 0,
+        "passBlock": 0,
+        "run": 0,
+        "runBlock": 3
+      }
+    },
+    {
+      "name": "Tomas O'Mera",
+      "jerseyNumber": 36,
+      "gamesPlayed": 1,
+      "snaps": 4,
+      "offenseBreakdown": {
+        "pass": 0,
+        "passBlock": 1,
+        "run": 1,
+        "runBlock": 2
+      },
+      "playerId": "jh796dwshymym19st7cxmqrrsn8bawjq"
+    },
+    {
+      "name": "Channing Goodwin",
+      "jerseyNumber": 9,
+      "gamesPlayed": 10,
+      "snaps": 152,
+      "offenseBreakdown": {
+        "pass": 60,
+        "passBlock": 1,
+        "run": 1,
+        "runBlock": 90
+      }
+    },
+    {
+      "name": "Donovan Johnson",
+      "jerseyNumber": 26,
+      "gamesPlayed": 1,
+      "snaps": 2,
+      "offenseBreakdown": {
+        "pass": 0,
+        "passBlock": 0,
+        "run": 1,
+        "runBlock": 1
+      }
+    },
+    {
+      "name": "Andrew Babalola",
+      "jerseyNumber": 65,
+      "gamesPlayed": 1,
+      "snaps": 21,
+      "offenseBreakdown": {
+        "pass": 0,
+        "passBlock": 18,
+        "run": 0,
+        "runBlock": 3
+      }
+    },
+    {
+      "name": "Bryce Underwood",
+      "jerseyNumber": 19,
+      "gamesPlayed": 9,
+      "snaps": 416,
+      "offenseBreakdown": {
+        "pass": 195,
+        "passBlock": 0,
+        "run": 56,
+        "runBlock": 165
+      }
+    },
+    {
+      "name": "Travis Johnson",
+      "jerseyNumber": 13,
+      "gamesPlayed": 10,
+      "snaps": 203,
+      "offenseBreakdown": {
+        "pass": 126,
+        "passBlock": 0,
+        "run": 1,
+        "runBlock": 76
+      }
+    },
+    {
+      "name": "Salesi Moa",
+      "jerseyNumber": 12,
+      "gamesPlayed": 11,
+      "snaps": 214,
+      "offenseBreakdown": {
+        "pass": 112,
+        "passBlock": 0,
+        "run": 1,
+        "runBlock": 101
+      }
+    },
+    {
+      "name": "Jaime Ffrench Jr.",
+      "jerseyNumber": 10,
+      "gamesPlayed": 4,
+      "snaps": 29,
+      "offenseBreakdown": {
+        "pass": 9,
+        "passBlock": 0,
+        "run": 0,
+        "runBlock": 20
+      }
+    },
+    {
+      "name": "Jalen Hoffman",
+      "jerseyNumber": 42,
+      "gamesPlayed": 11,
+      "snaps": 371,
+      "offenseBreakdown": {
+        "pass": 115,
+        "passBlock": 30,
+        "run": 0,
+        "runBlock": 226
+      }
+    },
+    {
+      "name": "Eli Owens",
+      "jerseyNumber": 44,
+      "gamesPlayed": 11,
+      "snaps": 95,
+      "offenseBreakdown": {
+        "pass": 23,
+        "passBlock": 11,
+        "run": 1,
+        "runBlock": 60
+      }
+    },
+    {
+      "name": "Kendrick Bell",
+      "jerseyNumber": 0,
+      "gamesPlayed": 1,
+      "snaps": 6,
+      "offenseBreakdown": {
+        "pass": 2,
+        "passBlock": 0,
+        "run": 0,
+        "runBlock": 4
+      }
+    },
+    {
+      "name": "Zack Marshall",
+      "jerseyNumber": 83,
+      "gamesPlayed": 6,
+      "snaps": 72,
+      "offenseBreakdown": {
+        "pass": 26,
+        "passBlock": 13,
+        "run": 0,
+        "runBlock": 33
+      }
+    },
+    {
+      "name": "Marky Walbridge",
+      "jerseyNumber": 78,
+      "gamesPlayed": 7,
+      "snaps": 248,
+      "offenseBreakdown": {
+        "pass": 0,
+        "passBlock": 129,
+        "run": 0,
+        "runBlock": 119
+      }
+    }
+  ]
+}
