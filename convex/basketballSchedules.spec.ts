@@ -208,5 +208,17 @@ test.each(['basketball', 'hockey'] as const)(
     })
     expect(result.games.map((g) => g.status)).toEqual(['final', 'final'])
     expect(result.officialStatsGames).toBe(1)
+    await t.run(async (ctx) => {
+      const snapshot = await ctx.db.query('teamSeasonStatSnapshots').first()
+      await ctx.db.patch('teamSeasonStatSnapshots', snapshot!._id, {
+        fetchedAt: Date.now() + 60_000,
+      })
+    })
+    const repeated = await t.query(api.teamRosters.publicSchedule, {
+      season: 2026,
+      sport,
+    })
+    expect(repeated.games.map((g) => g.status)).toEqual(['final', 'final'])
+    expect(repeated.officialStatsGames).toBe(1)
   },
 )

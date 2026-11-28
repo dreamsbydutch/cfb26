@@ -279,10 +279,15 @@ export const publicSchedule = query({
     const byId = new Map(
       snapshot.schedule.map((game) => [game.sourceGameId, game]),
     )
-    if ((archive.importedAt ?? 0) > snapshot.fetchedAt) {
-      for (const game of saved) {
-        if (game.status !== 'scheduled') byId.set(game.sourceGameId, game)
-      }
+    for (const game of saved) {
+      if (game.status === 'scheduled') continue
+      const published = byId.get(game.sourceGameId)
+      if (
+        !published ||
+        published.status === 'scheduled' ||
+        (archive.importedAt ?? 0) > snapshot.fetchedAt
+      )
+        byId.set(game.sourceGameId, game)
     }
     const games = [...byId.values()].sort(
       (a, b) =>
