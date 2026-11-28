@@ -12,6 +12,8 @@ Opponent filters group school-name variants and ignore source rank/seed labels f
 
 The [season home page](michigan-season-home.md) also embeds the complete schedule below the season summary, player contributions, and postseason results. Existing `view=schedule` links continue to open the dedicated schedule.
 
+The public schedule and season record use the same official schedule checked against current player totals. Earlier seasons and seasons awaiting their first verified refresh use the imported archive.
+
 ## Persistence and import
 
 `basketballScheduleGames` and `basketballScheduleImports` are independent of hockey schedules, roster entries, player statistics, and football's Michigan revision and JSON backup contract. Both use `by_season` indexes. `basketballSchedules.list/importSeason` uses the same bounded, owner-authenticated, revision-checked official-ID reconciliation as [hockey schedules](michigan-hockey-schedules.md). Reads return at most 81 games; imports enforce 1–80. Repeated identical imports are no-ops; corrections retain game IDs, and previously recorded games cannot silently disappear.

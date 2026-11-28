@@ -7,7 +7,9 @@ import {
   easternRunAt,
   parseHockeyBox,
   parseHockeySchedule,
+  parseOfficialSchedule,
 } from './hockeyResultModel'
+import { parseSeasonStats } from './teamSeasonStatModel'
 import { hockeyScheduleUrl } from './hockeyScheduleFields'
 import type { Infer } from 'convex/values'
 import type { hockeyGame } from './hockeyScheduleFields'
@@ -548,4 +550,45 @@ describe('overnight hockey results', () => {
       ).toHaveLength(6)
     })
   })
+})
+
+test('a scrimmage box cannot substitute for a counted final, even at the same game count', () => {
+  const raw = {
+    id: 1,
+    date: '2026-10-15',
+    type: 'S',
+    opponent: { id: 7, title: 'Opponent' },
+    result: { status: 'W', team_score: '80', opponent_score: '65' },
+  }
+  const schedule = parseOfficialSchedule(
+    page('schedule', {
+      schedules: {
+        'schedules-mens-basketball,2026-27': {
+          games: [raw, { ...raw, id: 2, type: 'R', date: '2026-11-02' }],
+        },
+      },
+    }),
+    'basketball',
+    2026,
+  )
+  expect(schedule.map((g) => g.exhibition)).toEqual([true, false])
+  const source = page('statsSeason', {
+    cumulativeStats: {
+      Michigan: {
+        ourTeamName: 'Michigan',
+        gameByGameStats: {
+          ourGameByGameStats: [
+            {
+              isAFooterStat: false,
+              boxscoreUrl:
+                '/sports/mens-basketball/stats/2026/opponent/boxscore/1',
+            },
+          ],
+        },
+      },
+    },
+  })
+  expect(() => parseSeasonStats(source, 'basketball', 2026, schedule)).toThrow(
+    'counted schedule finals',
+  )
 })

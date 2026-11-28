@@ -169,3 +169,56 @@ describe('Michigan basketball schedules', () => {
     ).toBe(before.games[0]._id)
   })
 })
+
+test.each(['basketball', 'hockey'] as const)(
+  'public %s schedule combines snapshot finals with newly confirmed archive results',
+  async (sport) => {
+    const t = await setup()
+    const final = { ...game, michiganScore: 3, opponentScore: 1 }
+    const upcoming = {
+      ...final,
+      status: 'scheduled' as const,
+      result: null,
+      michiganScore: null,
+      opponentScore: null,
+    }
+    await t.run(async (ctx) => {
+      await ctx.db.insert('teamSeasonStatSnapshots', {
+        sport,
+        season: 2026,
+        fetchedAt: 1,
+        games: 1,
+        players: [],
+        schedule: [final, { ...upcoming, sourceGameId: '2' }],
+      })
+    })
+    if (sport === 'basketball')
+      await t.mutation(api.basketballSchedules.importSeason, {
+        ...args,
+        games: [upcoming, { ...final, sourceGameId: '2' }],
+      })
+    else
+      await t.mutation(api.hockeySchedules.importSeason, {
+        ...args,
+        games: [upcoming, { ...final, sourceGameId: '2' }],
+      })
+    const result = await t.query(api.teamRosters.publicSchedule, {
+      season: 2026,
+      sport,
+    })
+    expect(result.games.map((g) => g.status)).toEqual(['final', 'final'])
+    expect(result.officialStatsGames).toBe(1)
+    await t.run(async (ctx) => {
+      const snapshot = await ctx.db.query('teamSeasonStatSnapshots').first()
+      await ctx.db.patch('teamSeasonStatSnapshots', snapshot!._id, {
+        fetchedAt: Date.now() + 60_000,
+      })
+    })
+    const repeated = await t.query(api.teamRosters.publicSchedule, {
+      season: 2026,
+      sport,
+    })
+    expect(repeated.games.map((g) => g.status)).toEqual(['final', 'final'])
+    expect(repeated.officialStatsGames).toBe(1)
+  },
+)

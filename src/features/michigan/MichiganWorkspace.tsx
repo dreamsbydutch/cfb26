@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { api } from '../../../convex/_generated/api'
+import { FootballPlayerStats, FootballSchedule } from './FootballSeasonViews'
 import type { ReactNode } from 'react'
 import type { Id } from '../../../convex/_generated/dataModel'
 import type { RosterEntry } from '~/features/roster/useMichiganRoster'
@@ -48,6 +49,13 @@ type ActiveEntry = RosterEntry & { player: NonNullable<RosterEntry['player']> }
 
 export function MichiganFootball() {
   const { season, setSeason } = useSeasonParam()
+  const [view, setView] = useState(() => {
+    const value =
+      typeof window === 'undefined'
+        ? null
+        : new URLSearchParams(window.location.search).get('view')
+    return value === 'stats' || value === 'schedule' ? value : 'roster'
+  })
   const dashboard = useMichiganRoster(season)
   const [search, setSearch] = useState('')
   const [room, setRoom] = useState('all')
@@ -143,7 +151,42 @@ export function MichiganFootball() {
           </h1>
           <SeasonSelect season={season} onChange={setSeason} />
         </header>
-        {dashboard.isLoading ? (
+        <div
+          role="group"
+          aria-label="Football view"
+          className="mb-3 flex flex-wrap gap-2 border-b border-slate-200"
+        >
+          {(
+            [
+              ['roster', 'Roster matrix'],
+              ['stats', 'Player stats'],
+              ['schedule', 'Schedule & results'],
+            ] as const
+          ).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={view === key}
+              className={
+                'min-h-9 border-b-2 px-3 text-sm font-bold focus-visible:outline-2 ' +
+                (view === key
+                  ? 'border-[#00274c] text-[#00274c]'
+                  : 'border-transparent text-slate-500')
+              }
+              onClick={() => {
+                setView(key)
+                setUrlParam('view', key === 'roster' ? '' : key)
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        {view === 'stats' ? (
+          <FootballPlayerStats season={season} />
+        ) : view === 'schedule' ? (
+          <FootballSchedule season={season} />
+        ) : dashboard.isLoading ? (
           <LoadingState label="Loading Michigan football" />
         ) : dashboard.isError ? (
           <ErrorState>
@@ -614,7 +657,8 @@ function useSeasonParam() {
 
 function setUrlParam(key: string, value: string) {
   const url = new URL(window.location.href)
-  url.searchParams.set(key, value)
+  if (value) url.searchParams.set(key, value)
+  else url.searchParams.delete(key)
   window.history.replaceState(window.history.state, '', url)
 }
 

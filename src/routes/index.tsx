@@ -25,7 +25,7 @@ export const Route = createFileRoute('/')({
       {
         name: 'description',
         content:
-          'Michigan football roster matrix, season history, and player intelligence.',
+          'Michigan football roster, player season statistics, schedule and results.',
       },
     ],
   }),

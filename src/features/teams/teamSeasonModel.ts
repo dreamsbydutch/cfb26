@@ -17,6 +17,7 @@ export type ScheduleState = {
   data?: {
     games: Array<SeasonGame>
     sourceUrl: string | null
+    officialStatsGames?: number | null
     importedAt: number | null
   }
 }

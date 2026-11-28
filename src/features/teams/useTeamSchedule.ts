@@ -8,17 +8,8 @@ export function useTeamSchedule(
   sport: TeamSport,
   season: number,
 ): ScheduleState {
-  const hockey = useQuery(
-    convexQuery(
-      api.hockeySchedules.list,
-      sport === 'hockey' ? { season } : 'skip',
-    ),
-  )
-  const basketball = useQuery(
-    convexQuery(
-      api.basketballSchedules.list,
-      sport === 'basketball' ? { season } : 'skip',
-    ),
+  const schedule = useQuery(
+    convexQuery(api.teamRosters.publicSchedule, { sport, season }),
   )
   const npi = useQuery(
     convexQuery(
@@ -26,7 +17,8 @@ export function useTeamSchedule(
       sport === 'hockey' && season >= 2025 ? { season } : 'skip',
     ),
   )
-  return sport === 'hockey'
-    ? { ...hockey, npi: season >= 2025 ? npi : undefined }
-    : basketball
+  return {
+    ...schedule,
+    npi: sport === 'hockey' && season >= 2025 ? npi : undefined,
+  }
 }

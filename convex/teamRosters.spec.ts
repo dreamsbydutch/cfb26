@@ -210,3 +210,33 @@ describe('Michigan team rosters', () => {
     )
   })
 })
+
+test.each(['basketball', 'hockey'] as const)(
+  'public %s totals advance past the saved roster snapshot',
+  async (sport) => {
+    const t = await setup()
+    await t.run(async (ctx) => {
+      await ctx.db.insert('teamRosterEntries', {
+        sport,
+        season: 2026,
+        values: { name: 'Trey McKenney', games: 7 },
+        updatedAt: 0,
+      })
+      await ctx.db.insert('teamSeasonStatSnapshots', {
+        sport,
+        season: 2026,
+        games: 8,
+        fetchedAt: 1,
+        players: [{ key: 'treymckenney', values: { games: 8 } }],
+      })
+    })
+    const current = await t.query(api.teamRosters.list, {
+      sport,
+      season: 2026,
+      liveStats: true,
+    })
+    expect(current.entries[0].values.games).toBe(8)
+    const saved = await t.query(api.teamRosters.list, { sport, season: 2026 })
+    expect(saved.entries[0].values.games).toBe(7)
+  },
+)

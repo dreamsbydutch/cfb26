@@ -9,6 +9,14 @@ crons.cron(
   internal.basketballSchedules.refresh,
   {},
 )
+for (const sport of ['basketball', 'hockey'] as const) {
+  crons.cron(
+    'refresh Michigan ' + sport + ' player totals',
+    '23 */4 * * *',
+    internal.teamRosters.refreshSeasonStats,
+    { sport },
+  )
+}
 
 crons.hourly(
   'process official Michigan hockey results after 3 AM Eastern',

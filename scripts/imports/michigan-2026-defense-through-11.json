@@ -1,0 +1,444 @@
+{
+  "season": 2026,
+  "phase": "defense",
+  "throughTeamGames": 11,
+  "sourceLabel": "Owner-supplied Michigan defense screenshot, 2026 through 11 team games",
+  "sourceImageSha256": "544bedd6ef531af84e5fee45ce3def02dcaa503ab7d47c1c86cf16abfe294c76",
+  "rows": [
+    {
+      "name": "John Henry Daley",
+      "jerseyNumber": 90,
+      "gamesPlayed": 10,
+      "snaps": 508,
+      "defenseBreakdown": {
+        "runDefense": 235,
+        "passRush": 240,
+        "coverage": 33
+      }
+    },
+    {
+      "name": "Tariq Boney",
+      "jerseyNumber": 41,
+      "gamesPlayed": 10,
+      "snaps": 198,
+      "defenseBreakdown": {
+        "runDefense": 89,
+        "passRush": 99,
+        "coverage": 10
+      }
+    },
+    {
+      "name": "Dom Nichols",
+      "jerseyNumber": 8,
+      "gamesPlayed": 9,
+      "snaps": 309,
+      "defenseBreakdown": {
+        "runDefense": 134,
+        "passRush": 157,
+        "coverage": 18
+      },
+      "playerId": "jh72nnwq3xn91dna47dw22pqas8bbv2j"
+    },
+    {
+      "name": "Chris Bracy",
+      "jerseyNumber": 7,
+      "gamesPlayed": 11,
+      "snaps": 658,
+      "defenseBreakdown": {
+        "runDefense": 309,
+        "passRush": 16,
+        "coverage": 333
+      },
+      "playerId": "jh725bkhjm1078hf1d535gekfs8bab25"
+    },
+    {
+      "name": "Jonah Lea'ea",
+      "jerseyNumber": 91,
+      "gamesPlayed": 11,
+      "snaps": 320,
+      "defenseBreakdown": {
+        "runDefense": 164,
+        "passRush": 154,
+        "coverage": 2
+      }
+    },
+    {
+      "name": "Benny Patterson III",
+      "jerseyNumber": 93,
+      "gamesPlayed": 10,
+      "snaps": 236,
+      "defenseBreakdown": {
+        "runDefense": 131,
+        "passRush": 92,
+        "coverage": 13
+      }
+    },
+    {
+      "name": "Jacob Oden",
+      "jerseyNumber": 5,
+      "gamesPlayed": 1,
+      "snaps": 13,
+      "defenseBreakdown": {
+        "runDefense": 6,
+        "passRush": 0,
+        "coverage": 7
+      }
+    },
+    {
+      "name": "Max Alford",
+      "jerseyNumber": 30,
+      "gamesPlayed": 5,
+      "snaps": 32,
+      "defenseBreakdown": {
+        "runDefense": 18,
+        "passRush": 2,
+        "coverage": 12
+      }
+    },
+    {
+      "name": "Trey Pierce",
+      "jerseyNumber": 95,
+      "gamesPlayed": 11,
+      "snaps": 398,
+      "defenseBreakdown": {
+        "runDefense": 210,
+        "passRush": 188,
+        "coverage": 0
+      }
+    },
+    {
+      "name": "Nathaniel Staehling",
+      "jerseyNumber": 44,
+      "gamesPlayed": 11,
+      "snaps": 463,
+      "defenseBreakdown": {
+        "runDefense": 227,
+        "passRush": 50,
+        "coverage": 186
+      }
+    },
+    {
+      "name": "Enow Etta",
+      "jerseyNumber": 17,
+      "gamesPlayed": 11,
+      "snaps": 449,
+      "defenseBreakdown": {
+        "runDefense": 203,
+        "passRush": 246,
+        "coverage": 0
+      }
+    },
+    {
+      "name": "Deyvid Palepale",
+      "jerseyNumber": 54,
+      "gamesPlayed": 4,
+      "snaps": 27,
+      "defenseBreakdown": {
+        "runDefense": 16,
+        "passRush": 11,
+        "coverage": 0
+      }
+    },
+    {
+      "name": "Aisea Moa",
+      "jerseyNumber": 13,
+      "gamesPlayed": 11,
+      "snaps": 217,
+      "defenseBreakdown": {
+        "runDefense": 137,
+        "passRush": 22,
+        "coverage": 58
+      }
+    },
+    {
+      "name": "Rod Moore Jr.",
+      "jerseyNumber": 1,
+      "gamesPlayed": 10,
+      "snaps": 431,
+      "defenseBreakdown": {
+        "runDefense": 205,
+        "passRush": 4,
+        "coverage": 222
+      }
+    },
+    {
+      "name": "Troy Bowles",
+      "jerseyNumber": 18,
+      "gamesPlayed": 11,
+      "snaps": 582,
+      "defenseBreakdown": {
+        "runDefense": 269,
+        "passRush": 59,
+        "coverage": 254
+      }
+    },
+    {
+      "name": "Jyaire Hill",
+      "jerseyNumber": 0,
+      "gamesPlayed": 11,
+      "snaps": 639,
+      "defenseBreakdown": {
+        "runDefense": 302,
+        "passRush": 7,
+        "coverage": 330
+      }
+    },
+    {
+      "name": "Mason Curtis",
+      "jerseyNumber": 25,
+      "gamesPlayed": 11,
+      "snaps": 240,
+      "defenseBreakdown": {
+        "runDefense": 112,
+        "passRush": 2,
+        "coverage": 126
+      }
+    },
+    {
+      "name": "Ted Hammond",
+      "jerseyNumber": 92,
+      "gamesPlayed": 1,
+      "snaps": 4,
+      "defenseBreakdown": {
+        "runDefense": 1,
+        "passRush": 3,
+        "coverage": 0
+      }
+    },
+    {
+      "name": "Markel Dabney",
+      "jerseyNumber": 23,
+      "gamesPlayed": 1,
+      "snaps": 4,
+      "defenseBreakdown": {
+        "runDefense": 1,
+        "passRush": 1,
+        "coverage": 2
+      }
+    },
+    {
+      "name": "Zeke Berry",
+      "jerseyNumber": 10,
+      "gamesPlayed": 10,
+      "snaps": 440,
+      "defenseBreakdown": {
+        "runDefense": 190,
+        "passRush": 8,
+        "coverage": 242
+      }
+    },
+    {
+      "name": "Lugard Edokpayi Jr.",
+      "jerseyNumber": 88,
+      "gamesPlayed": 5,
+      "snaps": 18,
+      "defenseBreakdown": {
+        "runDefense": 11,
+        "passRush": 6,
+        "coverage": 1
+      }
+    },
+    {
+      "name": "Jo'Ziah Edmond",
+      "jerseyNumber": 16,
+      "gamesPlayed": 1,
+      "snaps": 14,
+      "defenseBreakdown": {
+        "runDefense": 8,
+        "passRush": 0,
+        "coverage": 6
+      }
+    },
+    {
+      "name": "Bobby Kanka",
+      "jerseyNumber": 99,
+      "gamesPlayed": 10,
+      "snaps": 73,
+      "defenseBreakdown": {
+        "runDefense": 39,
+        "passRush": 34,
+        "coverage": 0
+      }
+    },
+    {
+      "name": "Jordan Young",
+      "jerseyNumber": 6,
+      "gamesPlayed": 8,
+      "snaps": 108,
+      "defenseBreakdown": {
+        "runDefense": 47,
+        "passRush": 0,
+        "coverage": 61
+      }
+    },
+    {
+      "name": "I'Marion Stewart",
+      "jerseyNumber": 20,
+      "gamesPlayed": 1,
+      "snaps": 10,
+      "defenseBreakdown": {
+        "runDefense": 5,
+        "passRush": 0,
+        "coverage": 5
+      },
+      "playerId": "jh7009k7675m6frxwx5hkvn7g58baw64"
+    },
+    {
+      "name": "Nate Marshall",
+      "jerseyNumber": 94,
+      "gamesPlayed": 7,
+      "snaps": 70,
+      "defenseBreakdown": {
+        "runDefense": 30,
+        "passRush": 37,
+        "coverage": 3
+      }
+    },
+    {
+      "name": "Smith Snowden",
+      "jerseyNumber": 3,
+      "gamesPlayed": 11,
+      "snaps": 593,
+      "defenseBreakdown": {
+        "runDefense": 263,
+        "passRush": 13,
+        "coverage": 317
+      }
+    },
+    {
+      "name": "Jamarion Vincent",
+      "jerseyNumber": 45,
+      "gamesPlayed": 1,
+      "snaps": 4,
+      "defenseBreakdown": {
+        "runDefense": 1,
+        "passRush": 0,
+        "coverage": 3
+      },
+      "playerId": "jh77q3sarfj8tkey5c274f40td8bbam3"
+    },
+    {
+      "name": "Ernest Nunley",
+      "jerseyNumber": 27,
+      "gamesPlayed": 1,
+      "snaps": 4,
+      "defenseBreakdown": {
+        "runDefense": 1,
+        "passRush": 0,
+        "coverage": 3
+      }
+    },
+    {
+      "name": "Salesi Moa",
+      "jerseyNumber": 12,
+      "gamesPlayed": 1,
+      "snaps": 1,
+      "defenseBreakdown": {
+        "runDefense": 1,
+        "passRush": 0,
+        "coverage": 0
+      }
+    },
+    {
+      "name": "Nathaniel Owusu-Boateng",
+      "jerseyNumber": 12,
+      "gamesPlayed": 11,
+      "snaps": 104,
+      "defenseBreakdown": {
+        "runDefense": 44,
+        "passRush": 15,
+        "coverage": 45
+      },
+      "playerId": "jh7fckxs8tqp8djm4ax8gwq4h58ba2z3"
+    },
+    {
+      "name": "Eli Owens",
+      "jerseyNumber": 44,
+      "gamesPlayed": 1,
+      "snaps": 1,
+      "defenseBreakdown": {
+        "runDefense": 1,
+        "passRush": 0,
+        "coverage": 0
+      }
+    },
+    {
+      "name": "Shamari Earls",
+      "jerseyNumber": 2,
+      "gamesPlayed": 6,
+      "snaps": 96,
+      "defenseBreakdown": {
+        "runDefense": 44,
+        "passRush": 0,
+        "coverage": 52
+      }
+    },
+    {
+      "name": "Nico Andrighetto",
+      "jerseyNumber": 31,
+      "gamesPlayed": 2,
+      "snaps": 2,
+      "defenseBreakdown": {
+        "runDefense": 1,
+        "passRush": 0,
+        "coverage": 1
+      }
+    },
+    {
+      "name": "Chase Taylor",
+      "jerseyNumber": 4,
+      "gamesPlayed": 11,
+      "snaps": 386,
+      "defenseBreakdown": {
+        "runDefense": 155,
+        "passRush": 49,
+        "coverage": 182
+      }
+    },
+    {
+      "name": "Carter Meadows",
+      "jerseyNumber": 14,
+      "gamesPlayed": 4,
+      "snaps": 26,
+      "defenseBreakdown": {
+        "runDefense": 11,
+        "passRush": 14,
+        "coverage": 1
+      }
+    },
+    {
+      "name": "Cam Brandt",
+      "jerseyNumber": 9,
+      "gamesPlayed": 7,
+      "snaps": 64,
+      "defenseBreakdown": {
+        "runDefense": 38,
+        "passRush": 25,
+        "coverage": 1
+      },
+      "playerId": "jh74gy1z9962q224hb8gs9begd8baw4d"
+    },
+    {
+      "name": "Jeremiah Earby",
+      "jerseyNumber": 26,
+      "gamesPlayed": 4,
+      "snaps": 31,
+      "defenseBreakdown": {
+        "runDefense": 15,
+        "passRush": 0,
+        "coverage": 16
+      }
+    },
+    {
+      "name": "Aden Reeder",
+      "jerseyNumber": 15,
+      "gamesPlayed": 1,
+      "snaps": 4,
+      "defenseBreakdown": {
+        "runDefense": 1,
+        "passRush": 1,
+        "coverage": 2
+      }
+    }
+  ]
+}
