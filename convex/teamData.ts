@@ -1196,9 +1196,11 @@ export const listStandingsBySeason = query({
       .query('teamSeasonStandings')
       .withIndex('by_season_and_wins', (q) => q.eq('season', args.season))
       .order('desc')
-      .take(limit)
-    if (snapshots.length)
-      return snapshots.map((row) => ({
+      .take(501)
+    if (snapshots.length > 500)
+      throw new Error('Season standings exceed their bounded read.')
+    const savedRows: Array<Infer<typeof seasonStanding>> = snapshots.map(
+      (row) => ({
         _id: String(row._id),
         programId: row.programId,
         sourceProgramName: row.sourceProgramName,
@@ -1213,7 +1215,8 @@ export const listStandingsBySeason = query({
         apCurrentRank: row.apCurrentRank,
         recordSource: 'snapshot',
         throughWeek: null,
-      }))
+      }),
+    )
 
     const [games, affiliations] = await Promise.all([
       ctx.db
@@ -1275,17 +1278,34 @@ export const listStandingsBySeason = query({
     }
     let throughWeek: number | null = null
     let completed = 0
+    const results = new Map<
+      string,
+      { homePoints: number; awayPoints: number }
+    >()
     for (const game of games) {
-      if (
-        !game.completed ||
-        game.canceled ||
-        game.startTime > game.sourceUpdatedAt ||
-        typeof game.homePoints !== 'number' ||
-        !Number.isFinite(game.homePoints) ||
-        typeof game.awayPoints !== 'number' ||
-        !Number.isFinite(game.awayPoints)
-      )
-        continue
+      const live = game.liveScore
+      const liveFinal =
+        live?.status === 'completed' &&
+        live.homePoints !== null &&
+        live.awayPoints !== null &&
+        Number.isFinite(live.homePoints) &&
+        Number.isFinite(live.awayPoints) &&
+        live.homePoints !== live.awayPoints &&
+        game.startTime <= live.updatedAt
+          ? { homePoints: live.homePoints, awayPoints: live.awayPoints }
+          : null
+      if (game.canceled) continue
+      const result =
+        game.completed &&
+        game.startTime <= game.sourceUpdatedAt &&
+        typeof game.homePoints === 'number' &&
+        Number.isFinite(game.homePoints) &&
+        typeof game.awayPoints === 'number' &&
+        Number.isFinite(game.awayPoints)
+          ? { homePoints: game.homePoints, awayPoints: game.awayPoints }
+          : liveFinal
+      if (!result) continue
+      results.set(String(game._id), result)
       if (
         !rows.has(String(game.homeProgramId)) &&
         !rows.has(String(game.awayProgramId))
@@ -1299,8 +1319,8 @@ export const listStandingsBySeason = query({
           String(side === 'home' ? game.homeProgramId : game.awayProgramId),
         )
         if (!row) continue
-        const own = side === 'home' ? game.homePoints : game.awayPoints
-        const opponent = side === 'home' ? game.awayPoints : game.homePoints
+        const own = side === 'home' ? result.homePoints : result.awayPoints
+        const opponent = side === 'home' ? result.awayPoints : result.homePoints
         if (own > opponent) row.wins++
         else if (own < opponent) row.losses++
         else row.ties++
@@ -1312,23 +1332,57 @@ export const listStandingsBySeason = query({
         }
       }
     }
-    if (!completed) return []
-    return [...rows.values()]
-      .map((row) => ({
-        ...row,
-        throughWeek,
-        winPercentage:
-          (row.wins + row.ties / 2) /
-          Math.max(1, row.wins + row.losses + row.ties),
-        conferenceWinPercentage:
-          ((row.conferenceWins ?? 0) + (row.conferenceTies ?? 0) / 2) /
-          Math.max(
-            1,
-            (row.conferenceWins ?? 0) +
-              (row.conferenceLosses ?? 0) +
-              (row.conferenceTies ?? 0),
-          ),
-      }))
+    if (!completed) return savedRows.slice(0, limit)
+    const computedRows: Array<Infer<typeof seasonStanding>> = [
+      ...rows.values(),
+    ].map((row) => ({
+      ...row,
+      throughWeek,
+      winPercentage:
+        (row.wins + row.ties / 2) /
+        Math.max(1, row.wins + row.losses + row.ties),
+      conferenceWinPercentage:
+        ((row.conferenceWins ?? 0) + (row.conferenceTies ?? 0) / 2) /
+        Math.max(
+          1,
+          (row.conferenceWins ?? 0) +
+            (row.conferenceLosses ?? 0) +
+            (row.conferenceTies ?? 0),
+        ),
+    }))
+    const merged = new Map(
+      computedRows.map((row) => [String(row.programId), row]),
+    )
+    for (const [index, snapshot] of snapshots.entries()) {
+      const schedule = games
+        .filter(
+          (game) =>
+            !game.canceled &&
+            (game.homeProgramId === snapshot.programId ||
+              game.awayProgramId === snapshot.programId),
+        )
+        .sort((a, b) => a.startTime - b.startTime)
+      const prefix = schedule.slice(0, snapshot.games)
+      const latestFinal = schedule.reduce(
+        (last, game, gameIndex) =>
+          results.has(String(game._id)) ? gameIndex : last,
+        -1,
+      )
+      const coversSnapshot =
+        prefix.length === snapshot.games &&
+        prefix.every((game) => results.has(String(game._id))) &&
+        schedule
+          .slice(0, latestFinal + 1)
+          .every((game) => results.has(String(game._id)))
+      const computed = merged.get(String(snapshot.programId))
+      merged.set(
+        String(snapshot.programId),
+        coversSnapshot && computed
+          ? { ...computed, apCurrentRank: snapshot.apCurrentRank }
+          : savedRows[index],
+      )
+    }
+    return [...merged.values()]
       .sort(
         (a, b) =>
           b.wins - a.wins ||

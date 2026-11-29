@@ -9,6 +9,7 @@ import {
   CircleUserRound,
   Command,
   Gamepad2,
+  Globe,
   LayoutDashboard,
   ListFilter,
   Menu,
@@ -92,10 +93,11 @@ export function PublicShell({
 }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
-  const nav = context === 'national' ? NATIONAL_NAV : TEAM_NAV
-  const navigationLabel =
-    context === 'national' ? 'National navigation' : 'Michigan sports'
-  const mobile = nav.slice(0, 3)
+  const isMichigan = context !== 'national'
+  const contextNav = isMichigan ? TEAM_NAV : NATIONAL_NAV
+  // Mobile bottom nav: first 3 context-specific items (after Michigan + National slots)
+  const mobileContextItems = contextNav.slice(0, 3)
+  const hasOverflow = contextNav.length > 3
 
   useEffect(() => {
     const openSearch = (event: KeyboardEvent) => {
@@ -108,74 +110,75 @@ export function PublicShell({
     return () => window.removeEventListener('keydown', openSearch)
   }, [])
 
+  // Close menu on context switch
+  useEffect(() => {
+    setMenuOpen(false)
+  }, [context])
+
   return (
     <div
       className={`app-public-shell app-context-${context} min-h-screen pb-20 lg:pb-0`}
     >
-      <header className="app-shell-header sticky top-0 z-40 border-b border-white/10 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-[1680px] items-center gap-4 px-4 sm:px-6 lg:px-8">
+      {/* ── Sticky header ── */}
+      <header className="app-shell-header sticky top-0 z-40 border-b border-black/[0.07]">
+        {/* Row 1: logo + site toggle + utilities */}
+        <div className="mx-auto flex h-14 max-w-[1680px] items-center gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
           <Link
             to="/"
-            className="flex shrink-0 items-center gap-3"
+            className="flex shrink-0 items-center gap-2.5"
             aria-label="DbyD CFB home"
           >
-            <DbyDMark />
+            <DbyDMark className="h-9 w-9" />
             <span className="hidden sm:block">
-              <strong className="font-display block text-xl font-extrabold uppercase leading-none tracking-wide">
+              <strong className="font-display block text-lg font-extrabold uppercase leading-none tracking-wide">
                 DbyD CFB
               </strong>
-              <small className="app-label mt-1 block">
-                Michigan sports · National football
-              </small>
             </span>
           </Link>
-          <nav
-            aria-label="Site context"
-            className="ml-2 hidden rounded-full bg-white/[0.045] p-1 sm:flex"
-          >
-            <ShellLink active={context !== 'national'} href="/">
-              Michigan
-            </ShellLink>
-            <ShellLink active={context === 'national'} href="/games">
-              National
-            </ShellLink>
-          </nav>
-          <div className="ml-auto flex items-center gap-2">
+
+          {/* Site-level toggle — always visible, never buried */}
+          <SiteToggle isMichigan={isMichigan} />
+
+          <div className="ml-auto flex items-center gap-1.5">
             <button
               type="button"
+              aria-label="Search football"
               onClick={() => setSearchOpen(true)}
-              className="app-control flex h-10 min-h-10 items-center gap-2 px-3 text-sm text-white/75 transition hover:border-white/35 hover:text-white"
+              className="app-control flex h-9 items-center gap-2 px-2 text-sm sm:px-3 transition hover:border-black/20"
             >
-              <Search size={17} aria-hidden="true" />
-              <span className="hidden md:inline">Search football</span>
-              <kbd className="hidden rounded-md border border-white/15 bg-black/20 px-1.5 py-0.5 text-[10px] text-white/45 lg:inline">
+              <Search size={16} aria-hidden="true" />
+              <span className="hidden md:inline">Search</span>
+              <kbd className="hidden rounded border border-black/12 bg-black/5 px-1.5 py-0.5 text-[10px] text-[var(--app-muted)] lg:inline">
                 Ctrl K
               </kbd>
             </button>
             <Link
               to="/admin/roster"
-              className="hidden h-10 items-center gap-2 rounded-xl px-3 text-xs font-bold text-white/55 transition hover:bg-white/5 hover:text-white md:flex"
+              className="hidden h-9 items-center gap-1.5 rounded-xl px-3 text-xs font-bold text-[var(--app-muted)] transition hover:bg-black/5 hover:text-[var(--app-text)] md:flex"
             >
-              <CircleUserRound size={17} aria-hidden="true" /> Owner
+              <CircleUserRound size={16} aria-hidden="true" /> Owner
             </Link>
+            {/* Hamburger only shown on mobile for overflow national items */}
             <button
               type="button"
-              className="grid h-10 w-10 place-items-center rounded-xl border border-white/15 lg:hidden"
-              aria-label="Open navigation"
+              className="grid h-9 w-9 place-items-center rounded-xl border border-black/12 lg:hidden"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={menuOpen}
-              onClick={() => setMenuOpen((value) => !value)}
+              onClick={() => setMenuOpen((v) => !v)}
             >
-              {menuOpen ? <X size={19} /> : <Menu size={19} />}
+              {menuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
         </div>
-        <div className="hidden border-t border-white/[0.06] lg:block">
+
+        {/* Row 2: context sub-nav (desktop) */}
+        <div className="hidden border-t border-black/[0.06] lg:block">
           <nav
-            aria-label={navigationLabel}
-            className="scrollbar-none mx-auto flex max-w-[1680px] gap-1 overflow-x-auto px-8 py-2"
+            aria-label={isMichigan ? 'Michigan sports' : 'National sections'}
+            className="scrollbar-none mx-auto flex max-w-[1680px] gap-1 overflow-x-auto px-8 py-1.5"
           >
-            {nav.map((item) => (
-              <ContextLink
+            {contextNav.map((item) => (
+              <SubNavLink
                 key={item.id}
                 item={item}
                 active={active === item.id}
@@ -183,73 +186,118 @@ export function PublicShell({
             ))}
           </nav>
         </div>
+
+        {/* Mobile overflow menu */}
         {menuOpen && (
           <nav
-            aria-label={navigationLabel}
-            className="app-shell-menu grid gap-1 border-t border-white/10 p-3 lg:hidden"
+            aria-label={isMichigan ? 'Michigan sports' : 'National sections'}
+            className="app-shell-menu grid gap-1 border-t border-black/[0.06] p-3 lg:hidden"
           >
-            <div className="mb-2 flex gap-1 rounded-full bg-white/[0.045] p-1 sm:hidden">
-              <ShellLink active={context !== 'national'} href="/">
-                Michigan
-              </ShellLink>
-              <ShellLink active={context === 'national'} href="/games">
-                National
-              </ShellLink>
-            </div>
-            {nav.map((item) => (
-              <ContextLink
+            {contextNav.map((item) => (
+              <SubNavLink
                 key={item.id}
                 item={item}
                 active={active === item.id}
                 onClick={() => setMenuOpen(false)}
               />
             ))}
+            <div className="mt-2 border-t border-black/[0.06] pt-2">
+              <Link
+                to="/admin/roster"
+                onClick={() => setMenuOpen(false)}
+                className="flex min-h-10 items-center gap-2 rounded-xl px-3 text-xs font-bold text-[var(--app-muted)] transition hover:bg-black/5 hover:text-[var(--app-text)]"
+              >
+                <CircleUserRound size={16} aria-hidden="true" /> Owner dashboard
+              </Link>
+            </div>
           </nav>
         )}
       </header>
+
       {children}
+
+      {/* ── Mobile bottom nav ── */}
       <nav
-        aria-label={`Mobile ${navigationLabel}`}
-        className={`app-shell-mobile-nav fixed inset-x-0 bottom-0 z-40 grid ${context === 'national' ? 'grid-cols-4' : 'grid-cols-3'} border-t border-white/10 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden`}
+        aria-label="Site navigation"
+        className="app-shell-mobile-nav fixed inset-x-0 bottom-0 z-40 grid border-t border-black/[0.07] pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
+        style={{
+          gridTemplateColumns: `repeat(${2 + (hasOverflow ? 3 : mobileContextItems.length)}, 1fr)`,
+        }}
       >
-        {mobile.map((item) => (
+        {/* Michigan side tab */}
+        <MobileSideTab
+          href="/"
+          label="Michigan"
+          icon={ShieldCheck}
+          active={isMichigan}
+          isMichigan
+        />
+        {/* National side tab */}
+        <MobileSideTab
+          href="/games"
+          label="National"
+          icon={Globe}
+          active={!isMichigan}
+          isMichigan={false}
+        />
+        {/* Top context items (up to 2 when there's a More button, 3 when not) */}
+        {mobileContextItems.slice(0, hasOverflow ? 2 : 3).map((item) => (
           <MobileLink key={item.id} item={item} active={active === item.id} />
         ))}
-        {context === 'national' && (
+        {hasOverflow && (
           <button
             type="button"
-            onClick={() => setMenuOpen(true)}
-            className="flex min-h-16 flex-col items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wider text-white/55"
+            onClick={() => setMenuOpen((v) => !v)}
+            className={`flex min-h-16 flex-col items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wider transition ${menuOpen ? 'text-[var(--app-accent)]' : 'text-[var(--app-muted)]'}`}
           >
             <Menu size={19} aria-hidden="true" /> More
           </button>
         )}
       </nav>
+
       <GlobalSearch open={searchOpen} onClose={() => setSearchOpen(false)} />
     </div>
   )
 }
 
-function ShellLink({
-  active,
-  children,
-  href,
-}: {
-  active: boolean
-  children: ReactNode
-  href: string
-}) {
+function SiteToggle({ isMichigan }: { isMichigan: boolean }) {
   return (
-    <Link
-      to={href}
-      className={`rounded-full px-3 py-1.5 text-xs font-extrabold uppercase tracking-[0.12em] transition ${active ? 'app-shell-switch-active' : 'text-white/55 hover:text-white'}`}
+    <div
+      className="ml-2 flex items-center gap-0.5 rounded-2xl bg-black/[0.07] p-1 ring-1 ring-black/[0.08]"
+      role="group"
+      aria-label="Site section"
     >
-      {children}
-    </Link>
+      <Link
+        to="/"
+        className={`flex items-center gap-1 rounded-xl px-2 py-2 text-xs font-bold tracking-tight transition-all sm:gap-2 sm:px-3.5 sm:text-sm ${
+          isMichigan
+            ? 'bg-[#00274c] text-[#ffcb05] shadow-sm'
+            : 'text-[var(--app-muted)] hover:text-[var(--app-text)]'
+        }`}
+        aria-current={isMichigan ? 'true' : undefined}
+        style={isMichigan ? { color: '#ffcb05' } : undefined}
+      >
+        <ShieldCheck className="hidden sm:block" size={15} aria-hidden="true" />
+        <span>Michigan</span>
+      </Link>
+      <Link
+        to="/games"
+        className={`flex items-center gap-1 rounded-xl px-2 py-2 text-xs font-bold tracking-tight transition-all sm:gap-2 sm:px-3.5 sm:text-sm ${
+          !isMichigan
+            ? 'bg-[#27272a] text-white shadow-sm'
+            : 'text-[var(--app-muted)] hover:text-[var(--app-text)]'
+        }`}
+        aria-current={!isMichigan ? 'true' : undefined}
+        style={!isMichigan ? { color: '#ffffff' } : undefined}
+      >
+        <Globe className="hidden sm:block" size={15} aria-hidden="true" />
+        <span>National</span>
+      </Link>
+    </div>
   )
 }
 
-function ContextLink({
+function SubNavLink({
   active,
   item,
   onClick,
@@ -264,9 +312,50 @@ function ContextLink({
       to={item.href}
       onClick={onClick}
       aria-current={active ? 'page' : undefined}
-      className={`flex min-h-10 shrink-0 items-center gap-2 rounded-xl px-3 text-xs font-bold transition ${active ? 'app-shell-nav-active bg-white/10' : 'text-white/55 hover:bg-white/5 hover:text-white'}`}
+      className={`flex min-h-9 shrink-0 items-center gap-2 rounded-xl px-3 text-xs font-bold transition ${
+        active
+          ? 'app-shell-nav-active bg-black/[0.06]'
+          : 'text-[var(--app-muted)] hover:bg-black/[0.04] hover:text-[var(--app-text)]'
+      }`}
     >
-      <Icon size={16} aria-hidden="true" /> {item.label}
+      <Icon size={15} aria-hidden="true" /> {item.label}
+    </Link>
+  )
+}
+
+function MobileSideTab({
+  active,
+  href,
+  icon: Icon,
+  isMichigan,
+  label,
+}: {
+  active: boolean
+  href: string
+  icon: LucideIcon
+  isMichigan: boolean
+  label: string
+}) {
+  return (
+    <Link
+      to={href}
+      aria-current={active ? 'page' : undefined}
+      className={`flex min-h-16 flex-col items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wider transition ${
+        active && isMichigan
+          ? 'text-[#00274c]'
+          : active && !isMichigan
+            ? 'text-[#27272a]'
+            : 'text-[var(--app-muted)]'
+      }`}
+    >
+      <Icon size={20} aria-hidden="true" />
+      {label}
+      {active && (
+        <span
+          className={`block h-0.5 w-6 rounded-full ${isMichigan ? 'bg-[#00274c]' : 'bg-[#27272a]'}`}
+          aria-hidden="true"
+        />
+      )}
     </Link>
   )
 }
@@ -277,7 +366,7 @@ function MobileLink({ active, item }: { active: boolean; item: NavItem }) {
     <Link
       to={item.href}
       aria-current={active ? 'page' : undefined}
-      className={`flex min-h-16 flex-col items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wider ${active ? 'app-shell-nav-active' : 'text-white/55'}`}
+      className={`flex min-h-16 flex-col items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wider transition ${active ? 'app-shell-nav-active' : 'text-[var(--app-muted)]'}`}
     >
       <Icon size={19} aria-hidden="true" /> {item.label}
     </Link>
@@ -442,7 +531,7 @@ export function ContextBar({
 }) {
   return (
     <div
-      className={`app-card mb-6 flex flex-wrap items-center gap-3 p-3 ${sticky ? 'sticky top-[4.5rem] z-20 backdrop-blur-xl lg:top-[7.5rem]' : ''}`}
+      className={`app-card mb-6 flex flex-wrap items-center gap-3 p-3 ${sticky ? 'sticky top-[3.5rem] z-20 backdrop-blur-xl lg:top-[6.5rem]' : ''}`}
     >
       {children}
     </div>
